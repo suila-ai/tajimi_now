@@ -5,7 +5,7 @@ edition = "2024"
 
 [dependencies]
 chrono = { version = "0.4.45", features = ["serde"] }
-croner = "4.0.1"
+croner = "5.0.1"
 miapi = { git = "https://github.com/suila-ai/miapi", default-features = false, features = ["v2025.10.0"] }
 regex = "1.13.1"
 reqwest = { version = "0.13.5", features = ["gzip"] }
