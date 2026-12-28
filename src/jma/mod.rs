@@ -505,8 +505,8 @@ mod tests {
         let server = MockServer::start().await;
         mount(&server, "/bosai/warning/data/r8/474000.json", WARNING, 1).await;
         let jma = JmaClient::with_origin(reqwest::Client::new(), &server.uri());
-        let kinds = jma.active_warnings("474000", "4738100").await.unwrap();
-        assert_eq!(kinds.len(), 6);
+        let kinds = jma.active_warnings("474000", "4720700").await.unwrap();
+        assert_eq!(kinds.len(), 5);
         assert_eq!(kinds[0].code, "10");
     }
 
