@@ -40,6 +40,8 @@ pub struct DailyForecast {
     pub weather_code: u16,
     /// 降水確率（%）。その日の時間帯の順。発表時刻より前の時間帯は入っていない。
     pub pops: Vec<u8>,
+    /// 気温の地点名（`岐阜`）。気温だけは区域でなく、区域の代表アメダス地点の予報。
+    pub temperature_point: String,
     /// 最低気温（℃）。当日の発表（05 時・11 時）には無い。
     pub min_temperature: Option<i32>,
     /// 最高気温（℃）。
@@ -150,6 +152,7 @@ pub fn daily(
         area_name: weather_area.area.name.clone(),
         weather_code,
         pops,
+        temperature_point: temps_area.area.name.clone(),
         min_temperature,
         max_temperature,
     })
@@ -184,6 +187,7 @@ mod tests {
                 area_name: "美濃地方".to_owned(),
                 weather_code: 201,
                 pops: vec![0, 0, 0, 10],
+                temperature_point: "岐阜".to_owned(),
                 min_temperature: Some(14),
                 max_temperature: 22,
             }
@@ -191,6 +195,7 @@ mod tests {
         // 飛騨地方の気温は対応表の地点（高山）から取る。
         let hida = daily(&reports(EVENING), &table(), "210020", date("2026-10-23")).unwrap();
         assert_eq!(hida.area_name, "飛騨地方");
+        assert_eq!(hida.temperature_point, "高山");
         assert_eq!((hida.min_temperature, hida.max_temperature), (Some(7), 22));
     }
 
@@ -243,6 +248,7 @@ mod tests {
         .unwrap();
         let forecast = daily(&reports(EVENING), &table, "210010", date("2026-10-23")).unwrap();
         assert_eq!(forecast.area_name, "美濃地方");
+        assert_eq!(forecast.temperature_point, "高山");
         assert_eq!(
             (forecast.min_temperature, forecast.max_temperature),
             (Some(7), 22)

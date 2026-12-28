@@ -134,6 +134,7 @@ mod tests {
                 area_name: "美濃地方".to_owned(),
                 weather_code: 100,
                 pops: vec![0, 0, 0, 10],
+                temperature_point: "岐阜".to_owned(),
                 min_temperature: Some(-2),
                 max_temperature: 12,
             })

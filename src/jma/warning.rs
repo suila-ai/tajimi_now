@@ -210,9 +210,10 @@ mod tests {
 
     #[test]
     fn active_kinds_are_collected_across_reports_in_table_order() {
-        // 石垣市: 大雨注意報・土砂災害注意報・高潮警報・暴風警報（継続）・波浪警報（継続）・雷注意報。
-        let kinds = active(&reports(YAEYAMA), "4738100");
-        assert_eq!(codes(&kinds), ["10", "29", "08", "05", "07", "14"]);
+        // 石垣市: 大雨注意報（継続）・土砂災害注意報・暴風警報（継続）・波浪警報（継続）・雷注意報。
+        // 高潮の報にも石垣市の項目はあるが、「発表警報・注意報はなし」で種別のコードが無い。
+        let kinds = active(&reports(YAEYAMA), "4720700");
+        assert_eq!(codes(&kinds), ["10", "29", "05", "07", "14"]);
     }
 
     #[test]

@@ -4,7 +4,7 @@
 //! 10/23 天気予報(美濃地方)        1 行目: ヘッダ。日付と区域名
 //! $[x2 ☀]→$[x2 ☁] 晴れ後曇り      天気の絵文字と名称
 //! 降水確率: 0→0→0→10 %           その日の時間帯ごと
-//! 気温: ↓14 ↑22 ℃                最低（当日の発表には無い）と最高
+//! 気温(岐阜): ↓14 ↑22 ℃          気温の地点名と、最低（当日の発表には無い）と最高
 //! ```
 
 use chrono::NaiveDate;
@@ -49,9 +49,11 @@ pub fn render(date: NaiveDate, forecast: &DailyForecast, replacements: &[Replace
         .min_temperature
         .map(|min| format!("↓{min} "))
         .unwrap_or_default();
+    // 気温だけは区域でなく代表地点の予報なので、地点名を添える。添えないと、ヘッダの区域の気温として読める。
     let body = format!(
-        "{weather}\n降水確率: {} %\n気温: {min}↑{} ℃",
+        "{weather}\n降水確率: {} %\n気温({}): {min}↑{} ℃",
         pops.join("→"),
+        forecast.temperature_point,
         forecast.max_temperature
     );
     format!(
@@ -79,6 +81,7 @@ mod tests {
             area_name: "美濃地方".to_owned(),
             weather_code: 111,
             pops: vec![0, 0, 0, 10],
+            temperature_point: "岐阜".to_owned(),
             min_temperature: Some(14),
             max_temperature: 22,
         }
@@ -92,7 +95,7 @@ mod tests {
     fn renders_the_header_weather_pops_and_temperatures() {
         assert_eq!(
             render(date("2026-10-23"), &forecast(), &[]),
-            "10/23 天気予報(美濃地方)\n$[x2 ☀]→$[x2 ☁] 晴れ後曇り\n降水確率: 0→0→0→10 %\n気温: ↓14 ↑22 ℃"
+            "10/23 天気予報(美濃地方)\n$[x2 ☀]→$[x2 ☁] 晴れ後曇り\n降水確率: 0→0→0→10 %\n気温(岐阜): ↓14 ↑22 ℃"
         );
     }
 
@@ -116,7 +119,7 @@ mod tests {
         };
         assert_eq!(
             render(date("2026-10-23"), &forecast, &[]),
-            "10/23 天気予報(美濃地方)\n天気コード 999\n降水確率: 20 %\n気温: ↑22 ℃"
+            "10/23 天気予報(美濃地方)\n天気コード 999\n降水確率: 20 %\n気温(岐阜): ↑22 ℃"
         );
     }
 
@@ -128,7 +131,7 @@ mod tests {
         }];
         assert_eq!(
             render(date("2026-10-23"), &forecast(), &replacements),
-            "10/23 天気予報(美濃地方)\n$[x2 ☀]→$[x2 ☁] 晴れ後曇り\n降水確率: 0→0→0→10 %\n気温: ↓14 ↑X"
+            "10/23 天気予報(美濃地方)\n$[x2 ☀]→$[x2 ☁] 晴れ後曇り\n降水確率: 0→0→0→10 %\n気温(岐阜): ↓14 ↑X"
         );
     }
 

@@ -505,8 +505,8 @@ mod tests {
         let server = MockServer::start().await;
         mount(&server, "/bosai/warning/data/r8/474000.json", WARNING, 1).await;
         let jma = JmaClient::with_origin(reqwest::Client::new(), &server.uri());
-        let kinds = jma.active_warnings("474000", "4738100").await.unwrap();
-        assert_eq!(kinds.len(), 6);
+        let kinds = jma.active_warnings("474000", "4720700").await.unwrap();
+        assert_eq!(kinds.len(), 5);
         assert_eq!(kinds[0].code, "10");
     }
 
@@ -564,6 +564,7 @@ mod tests {
             .unwrap()
             .expect("the forecast for the day after the latest report");
         assert_eq!(forecast.area_name, "美濃地方");
+        assert_eq!(forecast.temperature_point, "岐阜");
         assert!(weather::Weather::from_code(forecast.weather_code).is_some());
     }
 
