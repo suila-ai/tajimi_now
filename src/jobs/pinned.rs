@@ -244,6 +244,7 @@ mod tests {
             area_name: "美濃地方".to_owned(),
             weather_code: 100,
             pops: vec![0, 10, 20],
+            temperature_point: "岐阜".to_owned(),
             min_temperature: None,
             max_temperature: 22,
         }
@@ -272,8 +273,10 @@ mod tests {
         PinnedNotePoster::new(ForecastNote::new(jma, &config, &chance(), &[]), misskey)
     }
 
-    const TODAY: &str = "10/23 天気予報(美濃地方)\n$[x2 ☀] 晴れ\n降水確率: 0→10→20 %\n気温: ↑22 ℃";
-    const YESTERDAY: &str = "10/22 天気予報(美濃地方)\n$[x2 ☀] 晴れ\n降水確率: 0 %\n気温: ↑20 ℃";
+    const TODAY: &str =
+        "10/23 天気予報(美濃地方)\n$[x2 ☀] 晴れ\n降水確率: 0→10→20 %\n気温(岐阜): ↑22 ℃";
+    const YESTERDAY: &str =
+        "10/22 天気予報(美濃地方)\n$[x2 ☀] 晴れ\n降水確率: 0 %\n気温(岐阜): ↑20 ℃";
 
     #[tokio::test]
     async fn posts_pins_and_attaches_when_nothing_is_pinned() {

@@ -564,6 +564,7 @@ mod tests {
             .unwrap()
             .expect("the forecast for the day after the latest report");
         assert_eq!(forecast.area_name, "美濃地方");
+        assert_eq!(forecast.temperature_point, "岐阜");
         assert!(weather::Weather::from_code(forecast.weather_code).is_some());
     }
 
